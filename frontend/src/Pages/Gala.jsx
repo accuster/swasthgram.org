@@ -16,8 +16,8 @@ const TIERS = [
 ];
 
 const EVENT = {
-  name: "An Evening for Swasthgram",
-  meta: "November 18, 2026 · 6:00 PM – 9:00 PM PST. India Community Center, Milpitas, California, USA.",
+  name: "A Night to Bring Care Home",
+  meta: "April 24, 2027 · 6:00 PM – 9:30 PM PST. India Community Center, Milpitas, California, USA.",
   seatPrice: 300,
   currency: "$",
   checkoutUrl: "",
@@ -364,7 +364,7 @@ export default function GalaPage() {
 
       <Header />
       <div className="gala-wrap" style={{ position: "relative" }}>
-        <Breadcrumb items={[{ label: "Events", href: "/events" }, { label: "Gala 2026" }]} theme="light" />
+        <Breadcrumb items={[{ label: "Events", href: "/events" }, { label: "Gala 2027" }]} theme="light" />
         <div style={{ background: "linear-gradient(135deg,#0f1f2b 0%,#16303d 100%)", borderRadius: 14, marginBottom: 30, padding: "28px 32px" }} aria-label="Fundraising progress">
           <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", gap: 12 }}>
             <span style={{ fontFamily: "'Poppins',sans-serif", fontWeight: 700, fontSize: "clamp(28px,4vw,40px)", lineHeight: 1, color: C.gold }}>{fmt(FUNDRAISING.raised)}</span>
@@ -399,8 +399,8 @@ export default function GalaPage() {
 
         <div className="gala-highlights" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", border: `1px solid ${C.line}`, background: "#fff", borderRadius: 13, padding: "20px 24px", marginBottom: 30, gap: 22 }} aria-label="Event highlights">
           {[
-            { Icon: Calendar, k: "Save the date", v: "November 18, 2026" },
-            { Icon: Clock, k: "The evening begins", v: "6:00 PM – 9:00 PM PST" },
+            { Icon: Calendar, k: "Save the date", v: "April 24, 2027" },
+            { Icon: Clock, k: "The evening begins", v: "6:00 PM – 9:30 PM PST" },
             { Icon: MapPin, k: "Join us in Milpitas, California, USA", v: "India Community Center" },
           ].map((m, i) => (
             <div key={i} className="gala-event-mini" style={{ display: "flex", alignItems: "center", gap: 13 }}>

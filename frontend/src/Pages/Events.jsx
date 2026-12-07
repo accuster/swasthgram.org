@@ -39,7 +39,7 @@ function FadeIn({ children }) {
   );
 }
 
-const GALA_DATE = new Date("2026-11-18T18:00:00-08:00").getTime();
+const GALA_DATE = new Date("2027-04-24T18:00:00-07:00").getTime();
 const GALA_SEATS_TOTAL = 400;
 const GALA_SEATS_BOOKED = 0;
 
@@ -182,10 +182,10 @@ export default function EventsPage() {
               <div>
                 <div style={{ fontFamily: "'Inter',sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: cc.gold, marginBottom: 6 }}>Save the Date · USA</div>
                 <h2 style={{ fontFamily: "'Libre Baskerville',Georgia,serif", fontSize: "clamp(20px,2.5vw,26px)", fontWeight: 700, color: "#fff", marginBottom: 8, lineHeight: 1.25 }}>
-                  An Evening for Swasthgram
+                  A Night to Bring Care Home
                 </h2>
                 <p style={{ fontFamily: "'Inter',sans-serif", fontSize: 14, color: "rgba(255,255,255,0.8)", lineHeight: 1.7, marginBottom: 18 }}>
-                  An evening of connection. A lasting impact on communities. Join us in bringing healthcare closer to those who need it most.
+                  A Fundraising Gala for last-mile healthcare by Swasthgram Global Foundation.
                 </p>
                 <EventCountdown target={GALA_DATE} />
               </div>
@@ -194,13 +194,13 @@ export default function EventsPage() {
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 14, padding: "22px 28px", flex: "1 1 38%" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, fontFamily: "'Inter',sans-serif", fontSize: 13, color: "rgba(255,255,255,0.8)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <Calendar size={15} color={cc.gold} /> November 18, 2026
+                  <Calendar size={15} color={cc.gold} /> April 24, 2027
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   <MapPin size={15} color={cc.gold} style={{ flexShrink: 0 }} /> <span className="addr-line" style={{ whiteSpace: "nowrap" }}>India Community Center, Milpitas, California, USA</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <Clock size={15} color={cc.gold} /> 6:00 PM – 9:00 PM PST
+                  <Clock size={15} color={cc.gold} /> 6:00 PM – 9:30 PM PST
                 </div>
               </div>
               <div>

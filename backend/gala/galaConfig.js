@@ -4,8 +4,8 @@ module.exports = {
   holdMinutes:        Math.max(31, Number(process.env.HOLD_MINUTES || 35)),
   tableCount:         20,
   seatsPerTable:      10,
-  eventName:          "An Evening for Swasthgram",
-  eventDate:          "November 18, 2026",
-  eventTime:          "6:00 PM – 9:00 PM PST",
+  eventName:          "A Night to Bring Care Home",
+  eventDate:          "April 24, 2027",
+  eventTime:          "6:00 PM – 9:30 PM PST",
   eventVenue:         "India Community Center, Milpitas, California, USA",
 };
