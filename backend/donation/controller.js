@@ -5,7 +5,7 @@ const donationService = require("./donationService");
 
 // GET /api/config
 exports.getConfig = (_req, res) => {
-  res.json({ stripeKey: process.env.STRIPE_PUBLISHABLE_KEY });
+  res.json({ stripeKey: process.env.STRIPE_KEY });
 };
 
 // GET /api/validate-token
@@ -114,14 +114,15 @@ exports.createRazorpayOrder = async (req, res) => {
 
     res.json({
       orderId:  order.id,
-      keyId:    process.env.RAZORPAY_KEY_ID,
+      keyId:    process.env.RAZORPAY_CREDENTIALS_KEY,
       amount:   Math.round(Number(amount) * 100),
       currency: "INR",
       name, email, phone, state, program,
     });
   } catch (err) {
-    console.error("[Razorpay]", err.message);
-    res.status(500).json({ error: err.message });
+    const detail = (err.error && err.error.description) || err.message || "Unknown Razorpay error";
+    console.error("[Razorpay]", detail);
+    res.status(500).json({ error: detail });
   }
 };
 
@@ -136,7 +137,7 @@ exports.verifyRazorpayPayment = async (req, res) => {
 
     // Verify signature
     const expected = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+      .createHmac("sha256", process.env.RAZORPAY_SECRET)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest("hex");
 

@@ -79,10 +79,10 @@ DB_USER=<created in step 4>
 DB_PASSWORD=<created in step 4>
 DB_NAME=<created in step 4>
 
-STRIPE_PUBLISHABLE_KEY=<test key, not live>
-STRIPE_SECRET_KEY=<test key, not live>
-RAZORPAY_KEY_ID=<test key, not live>
-RAZORPAY_KEY_SECRET=<test key, not live>
+STRIPE_KEY=<test key, not live>
+STRIPE_SECRET=<test key, not live>
+RAZORPAY_CREDENTIALS_KEY=<test key, not live>
+RAZORPAY_SECRET=<test key, not live>
 
 ZEPTOMAIL_USER=
 ZEPTOMAIL_TOKEN=

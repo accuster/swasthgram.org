@@ -11,7 +11,7 @@ require("dotenv").config({ path: path.join(__dirname, ".env") });
 const express = require("express");
 const cors    = require("cors");
 
-const REQUIRED_ENV = ["DB_USER", "DB_PASSWORD", "DB_NAME", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET", "RAZORPAY_WEBHOOK_SECRET"];
+const REQUIRED_ENV = ["DB_USER", "DB_PASSWORD", "DB_NAME", "STRIPE_SECRET", "STRIPE_WEBHOOK_SECRET", "RAZORPAY_CREDENTIALS_KEY", "RAZORPAY_SECRET", "RAZORPAY_WEBHOOK_SECRET"];
 const missingEnv = REQUIRED_ENV.filter((k) => !process.env[k]);
 if (missingEnv.length) {
   console.error(`[Startup] Missing required environment variable(s): ${missingEnv.join(", ")}. Check .env (see .env.example).`);
