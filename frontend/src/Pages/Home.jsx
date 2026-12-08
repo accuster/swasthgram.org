@@ -206,60 +206,6 @@ export default function SwasthgramHome() {
       <Header />
       <CarouselBanner />
 
-      {/* HERO */}
-      <section style={{ minHeight: "60vh", display: "flex", alignItems: "center", background: "#ffffff", paddingTop: 30, paddingBottom: 30, position: "relative", overflow: "hidden" }}>
-        
-        <div style={{ maxWidth: 1080, margin: "0 auto", padding: "40px 24px", width: "100%", position: "relative", zIndex: 2 }}>
-          <div className="hero-flex" style={{ display: "flex", alignItems: "center", gap: 48 }}>
-            <div style={{ flex: "1 1 55%", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 16 }}>
-              <div className="sans" style={{ fontSize: 14, fontWeight: 600, color: cc.forest, borderLeft: `3px solid ${cc.forest}`, paddingLeft: 14, lineHeight: 1.5 }}>
-                We are not a charity.<br />We empower people for sustainable development.
-              </div>
-              <div className="tag" style={{ color: cc.forest, background: "rgba(27,107,58,0.08)", padding: "5px 12px", borderRadius: 16, fontSize: 10, marginTop: 4, display: "flex", alignItems: "center", gap: 6 }}>
-                <Bike size={12} color={cc.forest} /> The World's Only Health Unit on Bike · Since 2018
-              </div>
-              <h1 style={{ fontSize: "clamp(26px, 4.2vw, 44px)", fontWeight: 700, lineHeight: 1.15, color: cc.text }}>
-                She walked 47 km<br />to know if she'd survive.<br />
-                <span style={{ color: cc.forest }}>We ride to her village.</span>
-              </h1>
-              <p className="sans" style={{ fontSize: 15, lineHeight: 1.7, color: cc.textMid, maxWidth: 440 }}>
-                The world's only health unit on a motorbike — solar-powered, 100+ health screenings, built for jungles and mountains. Used by the Indian Army. Validated by PwC.
-              </p>
-              <div className="hero-cta" style={{ display: "flex", gap: 12, marginTop: 4, flexWrap: "wrap" }}>
-                <a href="/donate" className="btn-primary" style={{ background: cc.gold, color: "#1a1a1a", padding: "13px 30px", display: "inline-flex", alignItems: "center", gap: 8 }}><HandHeart size={15} color="#1a1a1a" /> Donate Now</a>
-                <a href="#about" className="btn-outline" style={{ color: cc.forest, borderColor: cc.forest, padding: "11px 22px" }}>Our Story →</a>
-              </div>
-              <div className="trust-row" style={{ display: "flex", gap: 16, marginTop: 16, flexWrap: "wrap" }}>
-                {["5,000+ Labs Deployed", "Indian Army Daily Use", "PwC Validated", "100+ Health Screenings"].map((text, i) => (
-                  <div key={i} className="sans" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, color: cc.textLight }}>
-                    <span style={{ width: 5, height: 5, borderRadius: "50%", background: cc.forest }} />{text}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div style={{ flex: "1 1 45%", display: "flex", justifyContent: "center" }}>
-              <div style={{ width: "min(420px, 85vw)", borderRadius: 16, overflow: "hidden", position: "relative", border: "2px solid rgba(255,255,255,0.12)", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
-                <img src="https://img.youtube.com/vi/_O8eYkzwEB4/maxresdefault.jpg" alt="Watch Swasthgram Story" style={{ width: "100%", height: 420, objectFit: "cover", display: "block" }} />
-                <div onClick={() => window.open("https://www.youtube.com/watch?v=_O8eYkzwEB4", "_blank")} style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", cursor: "pointer", background: "rgba(0,0,0,0.35)" }}>
-                  <div style={{ width: 64, height: 64, borderRadius: "50%", background: "rgba(255,255,255,0.92)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 24px rgba(0,0,0,0.3)", animation: "pulse 2s ease-in-out infinite" }}
-                    onMouseEnter={e => e.currentTarget.style.transform = "scale(1.1)"} onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}>
-                    <div style={{ width: 0, height: 0, borderTop: "13px solid transparent", borderBottom: "13px solid transparent", borderLeft: `20px solid ${cc.forest}`, marginLeft: 4 }} />
-                  </div>
-                  <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "#fff", marginTop: 12, letterSpacing: 1 }}>WATCH OUR STORY</div>
-                </div>
-                <div className="sans" style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "rgba(0,0,0,0.8)", padding: "10px 14px", display: "flex", alignItems: "center", gap: 10 }}>
-                  <Bike size={20} color="#fff" />
-                  <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, color: "#fff" }}>Health Unit on Bike</div>
-                    <div style={{ fontSize: 10, color: "rgba(255,255,255,0.5)" }}>Solar · No AC · Jungle-ready</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* PARTNERS */}
       <section style={{ background: cc.white, borderBottom: `1px solid ${cc.border}`, padding: "36px 0", overflow: "hidden" }}>
         <p className="sans" style={{ fontSize: 10, color: cc.textLight, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24, textAlign: "center" }}>Trusted &amp; Validated By</p>
