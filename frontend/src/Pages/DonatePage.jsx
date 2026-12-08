@@ -4,7 +4,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import NewsletterSignup from "../components/NewsletterSignup";
 import newsletterIllustration from "../assets/newsletterIllustration.svg";
 import { useState, useEffect, useRef } from "react";
-import { Lock, CheckCircle, AlertCircle, Loader, HandHeart, Shield, ShieldCheck, Globe, MapPinned, Users, Tent, Microscope } from "lucide-react";
+import { Lock, CheckCircle, AlertCircle, Loader, HandHeart, Shield, ShieldCheck, Globe, MapPinned, Users, Tent, Microscope, ArrowUpRight } from "lucide-react";
 import flagIndia from "../assets/flags/in.svg";
 import flagUSA from "../assets/flags/us.svg";
 import everyOrgLogo from "../assets/gateways/every-org-logo.png";
@@ -31,7 +31,7 @@ const INDIAN_STATES = [
 const DONATION_FAQS = [
   { q: "Is my donation tax-deductible?", a: "Yes. Donations from India qualify for tax benefits under Section 80G & 12A. Donations from the USA are tax-deductible under IRS 501(c)(3)." },
   { q: "What payment methods do you accept?", a: "Razorpay for donations from India, and Stripe (card) for international donations. Both are PCI-compliant — your card details never reach Swasthgram's servers." },
-  { q: "Can I set up a recurring donation?", a: "Yes — choose Monthly, Quarterly or Yearly instead of One-time when donating. You can cancel a recurring donation anytime by contacting support@swasthgram.org." },
+  { q: "Can I set up a recurring donation?", a: "Yes — choose Monthly instead of One-time when donating. You can cancel a recurring donation anytime by contacting support@swasthgram.org." },
   { q: "Will I get a receipt?", a: "Yes, an email receipt is sent immediately after a successful donation, including your donation ID and, for India, details for claiming your 80G tax deduction." },
   { q: "Can I choose which program my donation supports?", a: "Yes — pick Swasthmanthan, Saksham, Shudhvayu, or leave it as \"Where needed most\" to let Swasthgram allocate it to the area of greatest need." },
   { q: "Is my payment information secure?", a: "Yes. All payments are processed directly by Razorpay or Stripe over an encrypted connection — Swasthgram never sees or stores your card or bank details." },
@@ -361,6 +361,7 @@ export default function DonatePage() {
             >
               <MapPinned size={18} color="#1B6B3A" />
               Donate on MAP
+              <ArrowUpRight size={18} color="#1B6B3A" />
             </a>
           </div>
         </div>
@@ -437,7 +438,7 @@ export default function DonatePage() {
                     <div>
                       <div style={{ ...label, marginBottom: 12 }}>Frequency</div>
                       <select value={frequency} onChange={e => setFrequency(e.target.value)} style={{ ...inp(false), cursor: "pointer" }}>
-                        {[{ v: "once", l: "One-time" }, { v: "monthly", l: "Monthly" }, { v: "quarterly", l: "Quarterly" }, { v: "yearly", l: "Yearly" }].map(f => (
+                        {[{ v: "once", l: "One-time" }, { v: "monthly", l: "Monthly" }].map(f => (
                           <option key={f.v} value={f.v}>{f.l}</option>
                         ))}
                       </select>
