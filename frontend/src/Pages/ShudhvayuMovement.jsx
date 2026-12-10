@@ -5,14 +5,14 @@ import Breadcrumb from "../components/Breadcrumb";
 import NewsletterSignup from "../components/NewsletterSignup";
 import newsletterIllustration from "../assets/newsletterIllustration.svg";
 import shudhvayuCarUnit from "../assets/shudhvayu/shudhvayu-car-unit.webp";
+import shudhvayuBestBuses from "../assets/shudhvayu/shudhvayu (13).jpg";
 import {
   Wind, Zap, Clock, Gauge, Scale, ShieldCheck, FileCheck, FlaskConical,
   HandHeart, Mail, Phone, Linkedin, ArrowRight, Users, Building2, Briefcase,
 } from "lucide-react";
 
 const C = {
-  forest: "#1B6B3A", forestDark: "#145A2F", forestDeep: "#0E4422",
-  sky: "#0369A1", skyDark: "#075985", skyDeep: "#0C4A6E", skyLight: "#38BDF8",
+  forest: "#0369A1", forestDark: "#075985", forestDeep: "#0C4A6E",
   gold: "#C8963E", goldLight: "#E8C76A",
   warmBg: "#F8FAFC", cream: "#F0F9FF", white: "#FFFFFF",
   text: "#1F2937", textMid: "#4B5563", textLight: "#6B7280", border: "#E2E8F0",
@@ -93,7 +93,7 @@ function Section({ children, style }) {
   return <section style={{ maxWidth: 1000, margin: "0 auto", padding: "56px 24px", ...style }}>{children}</section>;
 }
 
-function Eyebrow({ children, color = C.sky }) {
+function Eyebrow({ children, color = C.forest }) {
   return (
     <div style={{ fontFamily: "'Inter',sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color, marginBottom: 10 }}>
       {children}
@@ -135,7 +135,7 @@ export default function ShudhvayuMovement() {
       <Header />
 
       {/* Hero */}
-      <div style={{ background: `linear-gradient(135deg, ${C.skyDeep} 0%, ${C.skyDark} 100%)`, padding: "104px 24px 48px", position: "relative" }}>
+      <div style={{ background: `linear-gradient(135deg, ${C.forestDeep} 0%, ${C.forestDark} 100%)`, padding: "104px 24px 48px", position: "relative" }}>
         <Breadcrumb items={[{ label: "Donate", href: "/donate" }, { label: "ShudhVayu Movement" }]} />
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <Eyebrow color="rgba(255,255,255,0.6)">A Swasthgram Global Foundation Initiative</Eyebrow>
@@ -143,7 +143,7 @@ export default function ShudhvayuMovement() {
             The ShudhVayu Movement
           </h1>
           <p className="sans" style={{ fontSize: 16, color: "rgba(255,255,255,0.75)", maxWidth: 560, lineHeight: 1.75, marginBottom: 32 }}>
-            Turning Delhi's vehicles into the city's <strong style={{ color: C.skyLight }}>air cleaners</strong>.
+            Turning Delhi's vehicles into the city's <strong style={{ color: C.goldLight }}>air cleaners</strong>.
           </p>
 
           <div className="sv-stats" style={{ marginBottom: 32 }}>
@@ -156,7 +156,7 @@ export default function ShudhvayuMovement() {
           </div>
 
           <div className="sv-hero-ctas">
-            <a href={DONATE_URL} className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.skyDark, fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
+            <a href={DONATE_URL} className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forestDark, fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
               <HandHeart size={18} /> Become a Samarthak
             </a>
             <a href="#proven" className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", fontWeight: 600, fontSize: 15, padding: "16px 28px", borderRadius: 12 }}>
@@ -193,7 +193,7 @@ export default function ShudhvayuMovement() {
         </p>
         <div style={{ display: "flex", gap: 40, flexWrap: "wrap" }}>
           <div>
-            <div className="sans" style={{ fontSize: 30, fontWeight: 800, color: "#DC6B19" }}>7M+</div>
+            <div className="sans" style={{ fontSize: 30, fontWeight: 800, color: C.forest }}>7M+</div>
             <div className="sans" style={{ fontSize: 12, color: C.textLight }}>deaths a year linked to air pollution worldwide</div>
           </div>
           <div>
@@ -223,7 +223,7 @@ export default function ShudhvayuMovement() {
           <div className="sv-features">
             {FEATURES.map((f, i) => (
               <div key={i} style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: 20 }}>
-                <f.Icon size={22} color={C.sky} style={{ marginBottom: 10 }} />
+                <f.Icon size={22} color={C.forest} style={{ marginBottom: 10 }} />
                 <div className="sans" style={{ fontWeight: 700, fontSize: 14, marginBottom: 6 }}>{f.title}</div>
                 <div className="sans" style={{ fontSize: 12.5, color: C.textLight, lineHeight: 1.6 }}>{f.desc}</div>
               </div>
@@ -237,20 +237,26 @@ export default function ShudhvayuMovement() {
         <Eyebrow>Proven on the road</Eyebrow>
         <div className="sv-proven" style={{ marginBottom: 28 }}>
           {PROVEN_STATS.map((s, i) => (
-            <div key={i} style={{ background: `linear-gradient(135deg, ${C.skyDeep}, ${C.skyDark})`, borderRadius: 12, padding: "18px 14px", color: "#fff" }}>
+            <div key={i} style={{ background: `linear-gradient(135deg, ${C.forestDeep}, ${C.forestDark})`, borderRadius: 12, padding: "18px 14px", color: "#fff" }}>
               <div className="sans" style={{ fontSize: 22, fontWeight: 800 }}>{s.v}</div>
               <div className="sans" style={{ fontSize: 11, color: "rgba(255,255,255,0.7)", lineHeight: 1.5, marginTop: 4 }}>{s.l}</div>
             </div>
           ))}
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          {CASE_STUDIES.map((c, i) => (
-            <div key={i} style={{ borderLeft: `3px solid ${C.sky}`, paddingLeft: 18 }}>
-              <p className="sans" style={{ fontSize: 14, lineHeight: 1.8, color: C.textMid, margin: 0 }}>
-                <strong style={{ color: C.text }}>{c.place}</strong> {c.text}
-              </p>
-            </div>
-          ))}
+        <div style={{ display: "flex", gap: 32, flexWrap: "wrap" }}>
+          <div style={{ flex: "1 1 480px", minWidth: 280, display: "flex", flexDirection: "column", gap: 16 }}>
+            {CASE_STUDIES.map((c, i) => (
+              <div key={i} style={{ borderLeft: `3px solid ${C.forest}`, paddingLeft: 18 }}>
+                <p className="sans" style={{ fontSize: 14, lineHeight: 1.8, color: C.textMid, margin: 0 }}>
+                  <strong style={{ color: C.text }}>{c.place}</strong> {c.text}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div style={{ flex: "1 1 280px", minWidth: 240, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+            <img src={shudhvayuBestBuses} alt="ShudhVayu units mounted on BEST buses in Mumbai" style={{ width: "100%", maxWidth: 340, borderRadius: 14, boxShadow: "0 12px 32px rgba(3,105,161,0.15)" }} />
+            <p className="sans" style={{ fontSize: 11, color: C.textLight, textAlign: "center", margin: 0 }}>ShudhVayu on BEST buses, Mumbai.</p>
+          </div>
         </div>
       </Section>
 
