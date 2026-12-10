@@ -13,6 +13,7 @@ import DownloadPage from "./Pages/Download";
 import AboutPage from "./Pages/AboutUs";
 import CredentialsPage from "./Pages/Credentials";
 import DonatePage from "./Pages/DonatePage";
+import ShudhvayuMovement from "./Pages/ShudhvayuMovement";
 import SocialPage from "./Pages/Social";
 import PartnerPage from "./Pages/Partner";
 import EventsPage from "./Pages/Events";
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/credentials"            element={<CredentialsPage />} />
         <Route path="/social"                 element={<SocialPage />} />
         <Route path="/donate"                 element={<DonatePage />} />
+        <Route path="/donate/shudhvayu"       element={<ShudhvayuMovement />} />
         <Route path="/partner-with-us"        element={<PartnerPage />} />
         <Route path="/events"                 element={<EventsPage />} />
         <Route path="/events/gala26"          element={<GalaPage />} />
