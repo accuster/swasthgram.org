@@ -89,8 +89,8 @@ const PARTNERS = [
   { name: "IIT Delhi, ICAT and DPCC:", desc: "verification, certification and validation." },
 ];
 
-function Section({ children, style }) {
-  return <section style={{ maxWidth: 1000, margin: "0 auto", padding: "56px 24px", ...style }}>{children}</section>;
+function Section({ children, style, id }) {
+  return <section id={id} style={{ maxWidth: 1000, margin: "0 auto", padding: "56px 24px", scrollMarginTop: 90, ...style }}>{children}</section>;
 }
 
 function Eyebrow({ children, color = C.forest }) {
