@@ -6,9 +6,11 @@ import NewsletterSignup from "../components/NewsletterSignup";
 import newsletterIllustration from "../assets/newsletterIllustration.svg";
 import shudhvayuCarUnit from "../assets/shudhvayu/shudhvayu-car-unit.webp";
 import shudhvayuBestBuses from "../assets/shudhvayu/shudhvayu (13).jpg";
+import wheelsGlobalLogo from "../assets/shudhvayu/wheels-global-foundation-logo.png";
 import {
   Wind, Zap, Clock, Gauge, Scale, ShieldCheck, FileCheck, FlaskConical,
   HandHeart, Mail, Phone, Linkedin, ArrowRight, Users, Building2, Briefcase,
+  X, Globe, ChevronRight,
 } from "lucide-react";
 
 const C = {
@@ -18,7 +20,14 @@ const C = {
   text: "#1F2937", textMid: "#4B5563", textLight: "#6B7280", border: "#E2E8F0",
 };
 
-const DONATE_URL = "/donate?program=Shudhvayu";
+const RAZORPAY_LINK = "https://rzp.io/rzp/7ChwRZ3E";
+const STRIPE_LINK = "https://donate.stripe.com/6oU7sL2GU3YVamJgA2ew805";
+
+const DONOR_REGIONS = [
+  { key: "us", label: "For USA Donor", flagImg: "https://flagcdn.com/w80/us.png", bg: "#3B82F6", sub: "United States donors are eligible for tax benefits under 501(c)(3).", url: STRIPE_LINK },
+  { key: "in", label: "For Indian Donor", flagImg: "https://flagcdn.com/w80/in.png", bg: "#15803D", sub: "Indian donors are eligible for tax benefits under 80G & 12A.", url: RAZORPAY_LINK },
+  { key: "row", label: "For Rest of the World Donor", flagImg: null, bg: "#0C4A6E", sub: null, url: STRIPE_LINK },
+];
 
 const STATS = [
   { v: "₹500 crore", l: "to raise in one year for cleaner air in Delhi" },
@@ -101,6 +110,71 @@ function Eyebrow({ children, color = C.forest }) {
   );
 }
 
+function DonorRegionModal({ onClose }) {
+  return (
+    <div
+      onClick={onClose}
+      style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.55)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        style={{ background: "#fff", borderRadius: 20, padding: "36px 32px", maxWidth: 440, width: "100%", position: "relative", boxShadow: "0 24px 60px rgba(0,0,0,0.3)" }}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          style={{ position: "absolute", top: 18, right: 18, background: "none", border: "none", cursor: "pointer", color: C.textLight, padding: 4 }}
+        >
+          <X size={20} />
+        </button>
+        <h3 className="sans" style={{ fontSize: 22, fontWeight: 800, color: C.text, textAlign: "center", margin: "0 0 8px" }}>
+          Select Donor Region
+        </h3>
+        <p className="sans" style={{ fontSize: 13, color: C.textLight, textAlign: "center", margin: "0 0 24px" }}>
+          Please select your donor region to continue
+        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          {DONOR_REGIONS.map(r => (
+            <div key={r.key}>
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sans"
+                style={{ display: "flex", alignItems: "center", gap: 12, background: r.bg, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 20px", borderRadius: 12 }}
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.25)", overflow: "hidden", flexShrink: 0 }}>
+                  {r.flagImg
+                    ? <img src={r.flagImg} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    : <Globe size={15} />}
+                </span>
+                <span style={{ flex: 1 }}>{r.label}</span>
+                <ChevronRight size={18} />
+              </a>
+              {r.sub && (
+                <p className="sans" style={{ fontSize: 11.5, color: C.textLight, margin: "6px 2px 0" }}>{r.sub}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DonateCTA({ children, style }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className="sans" style={{ border: "none", cursor: "pointer", ...style }}>
+        {children}
+      </button>
+      {open && <DonorRegionModal onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
 export default function ShudhvayuMovement() {
   useEffect(() => { document.title = "The ShudhVayu Movement — Swasthgram"; }, []);
   const [openWho, setOpenWho] = useState(null);
@@ -156,9 +230,9 @@ export default function ShudhvayuMovement() {
           </div>
 
           <div className="sv-hero-ctas">
-            <a href={DONATE_URL} className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forestDark, fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
+            <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forestDark, fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
               <HandHeart size={18} /> Become a Samarthak
-            </a>
+            </DonateCTA>
             <a href="#proven" className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", fontWeight: 600, fontSize: 15, padding: "16px 28px", borderRadius: 12 }}>
               See the results <ArrowRight size={16} />
             </a>
@@ -308,6 +382,63 @@ export default function ShudhvayuMovement() {
         </div>
       </Section>
 
+      {/* Matching challenge */}
+      <Section style={{ background: C.cream, maxWidth: "none", padding: "48px 24px" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <Eyebrow>Matching challenge</Eyebrow>
+          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 16 }}>
+            <h2 style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 700, maxWidth: 560, margin: 0 }}>
+              Wheels Global Foundation will match the first 500 ShudhVayu units, rupee for rupee.
+            </h2>
+            <img src={wheelsGlobalLogo} alt="Wheels Global Foundation" style={{ height: 110, width: "auto" }} />
+          </div>
+          <p className="sans" style={{ fontSize: 14, lineHeight: 1.85, color: C.textMid, maxWidth: 680, marginBottom: 24 }}>
+            For the first 500 units on the road — ₹10,000 each — every rupee donors give is matched equally by Wheels Global Foundation. You can give any amount; it doesn't need to be a multiple of ₹10,000. Until the 500 units are matched, your gift goes twice as far.
+          </p>
+
+          <div className="sv-match-bar" style={{ display: "flex", alignItems: "center", gap: 16, background: `linear-gradient(135deg, ${C.forestDeep}, ${C.forest})`, borderRadius: 14, padding: "22px 24px", marginBottom: 10, flexWrap: "wrap" }}>
+            <div style={{ color: "#fff" }}>
+              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Your Contribution</div>
+              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹5,000</div>
+            </div>
+            <div className="sans" style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>+</div>
+            <div style={{ color: "#fff" }}>
+              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Wheels Matches</div>
+              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹5,000</div>
+            </div>
+            <div className="sans" style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>=</div>
+            <div style={{ color: "#fff" }}>
+              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Device Cost*</div>
+              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹10,000</div>
+            </div>
+          </div>
+          <p className="sans" style={{ fontSize: 11.5, color: C.textLight, marginBottom: 24 }}>
+            *Example for one ₹10,000 car unit, split evenly. The same 1:1 match applies to any amount you give.
+          </p>
+
+          <div className="sv-stats">
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
+              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>500</div>
+              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>units open to the matching challenge</div>
+            </div>
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
+              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>₹10,000</div>
+              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>cost of one unit, matched in full</div>
+            </div>
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
+              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>1:1</div>
+              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>match by Wheels Global Foundation, any amount</div>
+            </div>
+          </div>
+          <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, marginTop: 24 }}>
+            <HandHeart size={18} /> Get my gift matched
+          </DonateCTA>
+          <p className="sans" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
+            Mention <strong style={{ color: C.text }}>"WHEELS"</strong> in your donation message to qualify for the matching contribution. Matching is available for the first 500 vehicles in Delhi-NCR.
+          </p>
+        </div>
+      </Section>
+
       {/* Three ways to become a Samarthak */}
       <Section>
         <Eyebrow>Three ways to become a Samarthak</Eyebrow>
@@ -388,9 +519,9 @@ export default function ShudhvayuMovement() {
             <li><strong style={{ color: "#fff" }}>Companies:</strong> partner with us through CSR, from ₹5 lakh to ₹500 crore.</li>
             <li><strong style={{ color: "#fff" }}>Everyone:</strong> share this page with one person who cares about Delhi's air.</li>
           </ul>
-          <a href={DONATE_URL} className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forest, fontWeight: 700, fontSize: 16, padding: "16px 36px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
+          <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forest, fontWeight: 700, fontSize: 16, padding: "16px 36px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
             <HandHeart size={18} /> Contribute now
-          </a>
+          </DonateCTA>
         </div>
       </Section>
 
