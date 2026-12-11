@@ -16,6 +16,10 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 env:
   DEPLOY_TRIGGER: "[deploy-prod]"
 
@@ -97,7 +101,7 @@ jobs:
           scp -i ~/.ssh/deploy_key deploy.zip "${SERVER_USER}@${SERVER_HOST}:~/${REMOTE_DIR}/deploy.zip"
           ssh -i ~/.ssh/deploy_key "${SERVER_USER}@${SERVER_HOST}" "
             cd ~/${REMOTE_DIR} &&
-            unzip -o deploy.zip; rm -f deploy.zip &&
+            unzip -o deploy.zip && rm -f deploy.zip &&
             npm install &&
             (npx pm2 restart swasthgram-prod-api || npx pm2 start backend/server.js --name swasthgram-prod-api --cwd ~/${REMOTE_DIR}) &&
             npx pm2 save
