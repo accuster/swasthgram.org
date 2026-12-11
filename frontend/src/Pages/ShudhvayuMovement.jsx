@@ -240,6 +240,63 @@ export default function ShudhvayuMovement() {
         </div>
       </div>
 
+      {/* Matching challenge */}
+      <Section style={{ background: C.cream, maxWidth: "none", padding: "48px 24px" }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <Eyebrow>Matching challenge</Eyebrow>
+          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 16 }}>
+            <h2 style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 700, maxWidth: 560, margin: 0 }}>
+              Wheels Global Foundation will match the first 500 ShudhVayu units, rupee for rupee.
+            </h2>
+            <img src={wheelsGlobalLogo} alt="Wheels Global Foundation" style={{ height: 110, width: "auto" }} />
+          </div>
+          <p className="sans" style={{ fontSize: 14, lineHeight: 1.85, color: C.textMid, maxWidth: 680, marginBottom: 24 }}>
+            For the first 500 units on the road — ₹10,000 each — every rupee donors give is matched equally by Wheels Global Foundation. You can give any amount; it doesn't need to be a multiple of ₹10,000. Until the 500 units are matched, your gift goes twice as far.
+          </p>
+
+          <div className="sv-match-bar" style={{ display: "flex", alignItems: "center", gap: 16, background: `linear-gradient(135deg, ${C.forestDeep}, ${C.forest})`, borderRadius: 14, padding: "22px 24px", marginBottom: 10, flexWrap: "wrap" }}>
+            <div style={{ color: "#fff" }}>
+              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Your Contribution</div>
+              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹5,000</div>
+            </div>
+            <div className="sans" style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>+</div>
+            <div style={{ color: "#fff" }}>
+              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Wheels Matches</div>
+              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹5,000</div>
+            </div>
+            <div className="sans" style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>=</div>
+            <div style={{ color: "#fff" }}>
+              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Device Cost*</div>
+              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹10,000</div>
+            </div>
+          </div>
+          <p className="sans" style={{ fontSize: 11.5, color: C.textLight, marginBottom: 24 }}>
+            *Example for one ₹10,000 car unit, split evenly. The same 1:1 match applies to any amount you give.
+          </p>
+
+          <div className="sv-stats">
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
+              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>500</div>
+              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>units open to the matching challenge</div>
+            </div>
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
+              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>₹10,000</div>
+              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>cost of one unit, matched in full</div>
+            </div>
+            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
+              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>1:1</div>
+              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>match by Wheels Global Foundation, any amount</div>
+            </div>
+          </div>
+          <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, marginTop: 24 }}>
+            <HandHeart size={18} /> Get my gift matched
+          </DonateCTA>
+          <p className="sans" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
+            Matching is available for the first 500 vehicles in Delhi-NCR.
+          </p>
+        </div>
+      </Section>
+
       {/* Dear friend letter */}
       <Section style={{ paddingBottom: 8 }}>
         <p className="sans" style={{ fontSize: 15, lineHeight: 1.85, color: C.textMid, marginBottom: 16 }}>
@@ -379,63 +436,6 @@ export default function ShudhvayuMovement() {
               </div>
             ))}
           </div>
-        </div>
-      </Section>
-
-      {/* Matching challenge */}
-      <Section style={{ background: C.cream, maxWidth: "none", padding: "48px 24px" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <Eyebrow>Matching challenge</Eyebrow>
-          <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 16 }}>
-            <h2 style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 700, maxWidth: 560, margin: 0 }}>
-              Wheels Global Foundation will match the first 500 ShudhVayu units, rupee for rupee.
-            </h2>
-            <img src={wheelsGlobalLogo} alt="Wheels Global Foundation" style={{ height: 110, width: "auto" }} />
-          </div>
-          <p className="sans" style={{ fontSize: 14, lineHeight: 1.85, color: C.textMid, maxWidth: 680, marginBottom: 24 }}>
-            For the first 500 units on the road — ₹10,000 each — every rupee donors give is matched equally by Wheels Global Foundation. You can give any amount; it doesn't need to be a multiple of ₹10,000. Until the 500 units are matched, your gift goes twice as far.
-          </p>
-
-          <div className="sv-match-bar" style={{ display: "flex", alignItems: "center", gap: 16, background: `linear-gradient(135deg, ${C.forestDeep}, ${C.forest})`, borderRadius: 14, padding: "22px 24px", marginBottom: 10, flexWrap: "wrap" }}>
-            <div style={{ color: "#fff" }}>
-              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Your Contribution</div>
-              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹5,000</div>
-            </div>
-            <div className="sans" style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>+</div>
-            <div style={{ color: "#fff" }}>
-              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Wheels Matches</div>
-              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹5,000</div>
-            </div>
-            <div className="sans" style={{ color: "#fff", fontSize: 22, fontWeight: 800 }}>=</div>
-            <div style={{ color: "#fff" }}>
-              <div className="sans" style={{ fontSize: 12, fontWeight: 600, color: "rgba(255,255,255,0.75)" }}>Device Cost*</div>
-              <div className="sans" style={{ fontSize: 24, fontWeight: 800 }}>₹10,000</div>
-            </div>
-          </div>
-          <p className="sans" style={{ fontSize: 11.5, color: C.textLight, marginBottom: 24 }}>
-            *Example for one ₹10,000 car unit, split evenly. The same 1:1 match applies to any amount you give.
-          </p>
-
-          <div className="sv-stats">
-            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
-              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>500</div>
-              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>units open to the matching challenge</div>
-            </div>
-            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
-              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>₹10,000</div>
-              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>cost of one unit, matched in full</div>
-            </div>
-            <div style={{ background: C.white, border: `1px solid ${C.border}`, borderRadius: 12, padding: "18px 16px" }}>
-              <div className="sans" style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 800, color: C.forest, marginBottom: 6 }}>1:1</div>
-              <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>match by Wheels Global Foundation, any amount</div>
-            </div>
-          </div>
-          <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, marginTop: 24 }}>
-            <HandHeart size={18} /> Get my gift matched
-          </DonateCTA>
-          <p className="sans" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
-            Mention <strong style={{ color: C.text }}>"WHEELS"</strong> in your donation message to qualify for the matching contribution. Matching is available for the first 500 vehicles in Delhi-NCR.
-          </p>
         </div>
       </Section>
 
