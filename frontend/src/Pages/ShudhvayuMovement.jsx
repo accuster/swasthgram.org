@@ -138,8 +138,8 @@ export default function ShudhvayuMovement() {
           .sv-ways-table { font-size: 13px; }
         }
         @media (max-width: 640px) {
-          .sv-match-wrap { padding-top: 128px !important; }
-          .sv-match-btn svg { display: none; }
+          .sv-match-wrap { padding: 128px 16px 40px !important; }
+          .sv-match-btn svg { flex-shrink: 0; width: 16px; height: 16px; }
           .sv-match { display: flex; flex-direction: column; }
           .sv-match > * { order: 10; }
           .sv-match > .sv-match-top { order: 1; }
@@ -147,7 +147,7 @@ export default function ShudhvayuMovement() {
           .sv-match > .sv-match-note { order: 3; margin: 10px 0 24px !important; }
           .sv-match-head { gap: 12px !important; margin-bottom: 14px !important; }
           .sv-match-logo { height: 56px !important; }
-          .sv-match-btn { flex: 1 1 0; justify-content: center; text-align: center; padding: 13px 8px !important; font-size: 14px !important; line-height: 1.25; }
+          .sv-match-btn { flex: 1 1 0; justify-content: center; text-align: center; gap: 5px !important; padding: 12px 4px !important; font-size: 13.5px !important; line-height: 1.25; }
         }
         @media (max-width: 560px) {
           .sv-stats, .sv-proven, .sv-features, .sv-certs, .sv-partners { grid-template-columns: 1fr; }
@@ -210,7 +210,7 @@ export default function ShudhvayuMovement() {
           <HandHeart size={18} /> Get my gift matched
         </DonateCTA>
         <DonateCTA href={RAZORPAY_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.white, color: C.forest, border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
-          Donate without match
+          <HandHeart size={18} /> Donate without match
         </DonateCTA>
       </div>
       <p className="sans sv-match-note" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
