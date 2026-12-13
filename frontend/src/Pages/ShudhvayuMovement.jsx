@@ -10,7 +10,6 @@ import wheelsGlobalLogo from "../assets/shudhvayu/wheels-global-foundation-logo.
 import {
   Wind, Zap, Clock, Gauge, Scale, ShieldCheck, FileCheck, FlaskConical,
   HandHeart, Mail, Phone, Linkedin, ArrowRight, Users, Building2, Briefcase,
-  X, Globe, ChevronRight,
 } from "lucide-react";
 
 const C = {
@@ -21,13 +20,7 @@ const C = {
 };
 
 const RAZORPAY_LINK = "https://rzp.io/rzp/7ChwRZ3E";
-const STRIPE_LINK = "https://donate.stripe.com/6oU7sL2GU3YVamJgA2ew805";
-
-const DONOR_REGIONS = [
-  { key: "us", label: "For USA Donor", flagImg: "https://flagcdn.com/w80/us.png", bg: "#3B82F6", sub: "United States donors are eligible for tax benefits under 501(c)(3).", url: STRIPE_LINK },
-  { key: "in", label: "For Indian Donor", flagImg: "https://flagcdn.com/w80/in.png", bg: "#15803D", sub: "Indian donors are eligible for tax benefits under 80G & 12A.", url: RAZORPAY_LINK },
-  { key: "row", label: "For Rest of the World Donor", flagImg: null, bg: "#0C4A6E", sub: null, url: STRIPE_LINK },
-];
+const MATCH_LINK = "https://rzp.io/rzp/wheels-matches";
 
 const STATS = [
   { v: "₹500 crore", l: "to raise in one year for cleaner air in Delhi" },
@@ -110,68 +103,11 @@ function Eyebrow({ children, color = C.forest }) {
   );
 }
 
-function DonorRegionModal({ onClose }) {
+function DonateCTA({ children, style, href = RAZORPAY_LINK }) {
   return (
-    <div
-      onClick={onClose}
-      style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.55)", zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 }}
-    >
-      <div
-        onClick={e => e.stopPropagation()}
-        style={{ background: "#fff", borderRadius: 20, padding: "36px 32px", maxWidth: 440, width: "100%", position: "relative", boxShadow: "0 24px 60px rgba(0,0,0,0.3)" }}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          style={{ position: "absolute", top: 18, right: 18, background: "none", border: "none", cursor: "pointer", color: C.textLight, padding: 4 }}
-        >
-          <X size={20} />
-        </button>
-        <h3 className="sans" style={{ fontSize: 22, fontWeight: 800, color: C.text, textAlign: "center", margin: "0 0 8px" }}>
-          Select Donor Region
-        </h3>
-        <p className="sans" style={{ fontSize: 13, color: C.textLight, textAlign: "center", margin: "0 0 24px" }}>
-          Please select your donor region to continue
-        </p>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          {DONOR_REGIONS.map(r => (
-            <div key={r.key}>
-              <a
-                href={r.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sans"
-                style={{ display: "flex", alignItems: "center", gap: 12, background: r.bg, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 20px", borderRadius: 12 }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, borderRadius: "50%", background: "rgba(255,255,255,0.25)", overflow: "hidden", flexShrink: 0 }}>
-                  {r.flagImg
-                    ? <img src={r.flagImg} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    : <Globe size={15} />}
-                </span>
-                <span style={{ flex: 1 }}>{r.label}</span>
-                <ChevronRight size={18} />
-              </a>
-              {r.sub && (
-                <p className="sans" style={{ fontSize: 11.5, color: C.textLight, margin: "6px 2px 0" }}>{r.sub}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DonateCTA({ children, style }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" onClick={() => setOpen(true)} className="sans" style={{ border: "none", cursor: "pointer", ...style }}>
-        {children}
-      </button>
-      {open && <DonorRegionModal onClose={() => setOpen(false)} />}
-    </>
+    <a href={href} target="_blank" rel="noopener noreferrer" className="sans" style={{ textDecoration: "none", cursor: "pointer", ...style }}>
+      {children}
+    </a>
   );
 }
 
@@ -288,7 +224,7 @@ export default function ShudhvayuMovement() {
               <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>match by Wheels Global Foundation, any amount</div>
             </div>
           </div>
-          <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, marginTop: 24 }}>
+          <DonateCTA href={MATCH_LINK} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, marginTop: 24 }}>
             <HandHeart size={18} /> Get my gift matched
           </DonateCTA>
           <p className="sans" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
