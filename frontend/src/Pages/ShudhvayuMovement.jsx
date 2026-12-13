@@ -144,12 +144,10 @@ export default function ShudhvayuMovement() {
 
       <Header />
 
-      {/* Hero: matching challenge card on top, original hero content below */}
-      <div style={{ background: `linear-gradient(135deg, ${C.forestDeep} 0%, ${C.forestDark} 100%)`, padding: "104px 24px 48px", position: "relative" }}>
-        <Breadcrumb items={[{ label: "Donate", href: "/donate" }, { label: "ShudhVayu Movement" }]} />
-
-        {/* Matching challenge card */}
-        <div id="matching" style={{ maxWidth: 1000, margin: "0 auto 40px", background: C.cream, borderRadius: 20, padding: "clamp(24px,4vw,40px)", boxShadow: "0 20px 50px rgba(0,0,0,0.25)" }}>
+      {/* Matching challenge (top of page, plain) */}
+      <div style={{ padding: "120px 24px 48px", position: "relative", background: C.white }}>
+        <Breadcrumb items={[{ label: "Donate", href: "/donate" }, { label: "ShudhVayu Movement" }]} theme="light" />
+        <div id="matching" style={{ maxWidth: 1000, margin: "0 auto" }}>
       <Eyebrow>Matching challenge</Eyebrow>
       <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 16 }}>
         <h2 style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 700, flex: "1 1 320px", maxWidth: 560, margin: 0 }}>
@@ -202,8 +200,11 @@ export default function ShudhvayuMovement() {
         Matching is available for the first 500 vehicles in Delhi-NCR.
       </p>
     </div>
+      </div>
 
-        {/* Original hero content */}
+      {/* Hero */}
+      <div style={{ background: `linear-gradient(135deg, ${C.forestDeep} 0%, ${C.forestDark} 100%)`, padding: "56px 24px 48px", position: "relative" }}>
+
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <Eyebrow color="rgba(255,255,255,0.6)">A Swasthgram Global Foundation Initiative</Eyebrow>
           <h1 style={{ fontSize: "clamp(28px,4vw,44px)", fontWeight: 700, color: "#fff", lineHeight: 1.15, marginBottom: 14 }}>
