@@ -193,9 +193,14 @@ export default function ShudhvayuMovement() {
           <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>match by Wheels Global Foundation, any amount</div>
         </div>
       </div>
-      <DonateCTA href={MATCH_LINK} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, marginTop: 24 }}>
-        <HandHeart size={18} /> Get my gift matched
-      </DonateCTA>
+      <div className="sv-hero-ctas" style={{ marginTop: 24 }}>
+        <DonateCTA href={MATCH_LINK} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12 }}>
+          <HandHeart size={18} /> Get my gift matched
+        </DonateCTA>
+        <DonateCTA href={RAZORPAY_LINK} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.white, color: C.forest, border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
+          Donate without match
+        </DonateCTA>
+      </div>
       <p className="sans" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
         Matching is available for the first 500 vehicles in Delhi-NCR.
       </p>
@@ -224,9 +229,6 @@ export default function ShudhvayuMovement() {
           </div>
 
           <div className="sv-hero-ctas">
-            <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forestDark, fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
-              <HandHeart size={18} /> Become a Samarthak
-            </DonateCTA>
             <a href="#proven" className="sans" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.3)", color: "#fff", fontWeight: 600, fontSize: 15, padding: "16px 28px", borderRadius: 12 }}>
               See the results <ArrowRight size={16} />
             </a>
@@ -456,9 +458,6 @@ export default function ShudhvayuMovement() {
             <li><strong style={{ color: "#fff" }}>Companies:</strong> partner with us through CSR, from ₹5 lakh to ₹500 crore.</li>
             <li><strong style={{ color: "#fff" }}>Everyone:</strong> share this page with one person who cares about Delhi's air.</li>
           </ul>
-          <DonateCTA style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#fff", color: C.forest, fontWeight: 700, fontSize: 16, padding: "16px 36px", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.2)" }}>
-            <HandHeart size={18} /> Contribute now
-          </DonateCTA>
         </div>
       </Section>
 
