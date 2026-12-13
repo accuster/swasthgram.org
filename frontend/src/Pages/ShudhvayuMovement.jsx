@@ -103,9 +103,9 @@ function Eyebrow({ children, color = C.forest }) {
   );
 }
 
-function DonateCTA({ children, style, href = RAZORPAY_LINK }) {
+function DonateCTA({ children, style, href = RAZORPAY_LINK, className = "" }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="sans" style={{ textDecoration: "none", cursor: "pointer", ...style }}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`sans ${className}`} style={{ textDecoration: "none", cursor: "pointer", ...style }}>
       {children}
     </a>
   );
@@ -137,6 +137,18 @@ export default function ShudhvayuMovement() {
           .sv-part-of { grid-template-columns: 1fr; }
           .sv-ways-table { font-size: 13px; }
         }
+        @media (max-width: 640px) {
+          .sv-match-wrap { padding: 128px 16px 40px !important; }
+          .sv-match-btn svg { flex-shrink: 0; width: 16px; height: 16px; }
+          .sv-match { display: flex; flex-direction: column; }
+          .sv-match > * { order: 10; }
+          .sv-match > .sv-match-top { order: 1; }
+          .sv-match > .sv-match-ctas { order: 2; margin-top: 4px !important; flex-wrap: nowrap; gap: 10px; }
+          .sv-match > .sv-match-note { order: 3; margin: 10px 0 24px !important; }
+          .sv-match-head { gap: 12px !important; margin-bottom: 14px !important; }
+          .sv-match-logo { height: 56px !important; }
+          .sv-match-btn { flex: 1 1 0; justify-content: center; text-align: center; gap: 5px !important; padding: 12px 4px !important; font-size: 13.5px !important; line-height: 1.25; }
+        }
         @media (max-width: 560px) {
           .sv-stats, .sv-proven, .sv-features, .sv-certs, .sv-partners { grid-template-columns: 1fr; }
         }
@@ -145,15 +157,15 @@ export default function ShudhvayuMovement() {
       <Header />
 
       {/* Matching challenge (top of page, plain) */}
-      <div style={{ padding: "120px 24px 48px", position: "relative", background: C.white }}>
+      <div className="sv-match-wrap" style={{ padding: "120px 24px 48px", position: "relative", background: C.white }}>
         <Breadcrumb items={[{ label: "Donate", href: "/donate" }, { label: "ShudhVayu Movement" }]} theme="light" />
-        <div id="matching" style={{ maxWidth: 1000, margin: "0 auto" }}>
-      <Eyebrow>Matching challenge</Eyebrow>
-      <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 16 }}>
+        <div id="matching" className="sv-match" style={{ maxWidth: 1000, margin: "0 auto" }}>
+      <div className="sv-match-top"><Eyebrow>Matching challenge</Eyebrow></div>
+      <div className="sv-match-top sv-match-head" style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap", marginBottom: 16 }}>
         <h2 style={{ fontSize: "clamp(20px,2.6vw,26px)", fontWeight: 700, flex: "1 1 320px", maxWidth: 560, margin: 0 }}>
           Wheels Global Foundation will match the first 500 ShudhVayu units, rupee for rupee.
         </h2>
-        <img src={wheelsGlobalLogo} alt="Wheels Global Foundation" style={{ height: 96, width: "auto", maxWidth: "100%", objectFit: "contain" }} />
+        <img className="sv-match-logo" src={wheelsGlobalLogo} alt="Wheels Global Foundation" style={{ height: 96, width: "auto", maxWidth: "100%", objectFit: "contain" }} />
       </div>
       <p className="sans" style={{ fontSize: 14, lineHeight: 1.85, color: C.textMid, maxWidth: 680, marginBottom: 24 }}>
         For the first 500 units on the road — ₹10,000 each — every rupee donors give is matched equally by Wheels Global Foundation. You can give any amount; it doesn't need to be a multiple of ₹10,000. Until the 500 units are matched, your gift goes twice as far.
@@ -193,15 +205,15 @@ export default function ShudhvayuMovement() {
           <div className="sans" style={{ fontSize: 12, color: C.textLight, lineHeight: 1.5 }}>match by Wheels Global Foundation, any amount</div>
         </div>
       </div>
-      <div className="sv-hero-ctas" style={{ marginTop: 24 }}>
-        <DonateCTA href={MATCH_LINK} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", fontWeight: 700, fontSize: 15, padding: "16px 32px", borderRadius: 12 }}>
+      <div className="sv-hero-ctas sv-match-ctas" style={{ marginTop: 24 }}>
+        <DonateCTA href={MATCH_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
           <HandHeart size={18} /> Get my gift matched
         </DonateCTA>
-        <DonateCTA href={RAZORPAY_LINK} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.white, color: C.forest, border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
-          Donate without match
+        <DonateCTA href={RAZORPAY_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.white, color: C.forest, border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
+          <HandHeart size={18} /> Donate without match
         </DonateCTA>
       </div>
-      <p className="sans" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
+      <p className="sans sv-match-note" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
         Matching is available for the first 500 vehicles in Delhi-NCR.
       </p>
     </div>
