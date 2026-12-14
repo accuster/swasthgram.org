@@ -4,6 +4,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import NewsletterSignup from "../components/NewsletterSignup";
 import newsletterIllustration from "../assets/newsletterIllustration.svg";
 import { useState, useEffect, useRef } from "react";
+import useSEO from "../hooks/useSEO";
 import { HeartHandshake, CheckCircle, AlertCircle, Loader, Lock, Wallet } from "lucide-react";
 
 const C = {
@@ -92,6 +93,10 @@ function loadRazorpay() {
 }
 
 export default function PartnerPage() {
+  useSEO(
+    "CSR Partnership for Healthcare | Partner With Us",
+    "Partner with Swasthgram for CSR healthcare projects, employee volunteering and sponsored health camps. Measurable impact and transparent reporting."
+  );
   const [partnerType, setPartnerType] = useState("");
   const [name, setName]         = useState("");
   const [phone, setPhone]       = useState("");

@@ -4,6 +4,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import NewsletterSignup from "../components/NewsletterSignup";
 import newsletterIllustration from "../assets/newsletterIllustration.svg";
 import { useState, useEffect, useRef } from "react";
+import useSEO from "../hooks/useSEO";
 import { Lock, CheckCircle, AlertCircle, Loader, HandHeart, Shield, ShieldCheck, Globe, MapPinned, Users, Tent, Microscope, ArrowUpRight } from "lucide-react";
 import flagIndia from "../assets/flags/in.svg";
 import flagUSA from "../assets/flags/us.svg";
@@ -82,7 +83,10 @@ function initialProgram() {
 }
 
 export default function DonatePage() {
-  useEffect(() => { document.title = "Donate — Swasthgram"; }, []);
+  useSEO(
+    "Donate to a Healthcare Charity | Swasthgram",
+    "Your donation funds free health camps, doorstep diagnostics and preventive healthcare for those who need it most. Give once or monthly."
+  );
 
   // Form state
   const [region, setRegion]       = useState("domestic");

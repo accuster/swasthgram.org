@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import useSEO from "../hooks/useSEO";
 import sv1  from "../assets/shudhvayu/shudhvayu (1).png";
 import sv2  from "../assets/shudhvayu/shudhvayu (2).jpg";
 import sv3  from "../assets/shudhvayu/shudhvayu (3).webp";
@@ -82,7 +83,10 @@ const LOCKED_PROGRAM = "Shudhvayu";
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function ShudhvayuPage() {
-  useEffect(() => { document.title = "Shudhvayu – Clean Air | Swasthgram"; }, []);
+  useSEO(
+    "Vehicle-Mounted Air Purification System | Shudhvayu | Swasthgram",
+    "Discover Shudhvayu, a vehicle-mounted air purification system for cleaner, healthier air in every village. Explore the program and donate today."
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const VIDEO_ID = "7bVT-0s_c-s";
 

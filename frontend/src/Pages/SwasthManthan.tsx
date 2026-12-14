@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import useSEO from "../hooks/useSEO";
 import sm1  from "../assets/swasthmanthan/Swasthmanthan (1).webp";
 import sm2  from "../assets/swasthmanthan/Swasthmanthan (2).webp";
 import sm3  from "../assets/swasthmanthan/Swasthmanthan (3).webp";
@@ -114,7 +115,10 @@ const LOCKED_PROGRAM = "Swasthmanthan";
 const VIDEO_ID = "Qs3J7Ui5j5g";
 
 export default function SwasthmanthanPage() {
-  useEffect(() => { document.title = "Swasthmanthan - Last Mile Care | Swasthgram"; }, []);
+  useSEO(
+    "Preventive Free Healthcare Programs for Every Village | Swasthgram",
+    "Swasth Manthan delivers preventive free healthcare programs to rural communities through health camps and wellness drives. Explore the program and donate now."
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const partners = [

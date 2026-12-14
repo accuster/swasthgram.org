@@ -5,6 +5,7 @@ import NewsletterSignup from "../components/NewsletterSignup";
 import newsletterIllustration from "../assets/newsletterIllustration.svg";
 import { Bike, GraduationCap, Wind, Bell, Share2, PartyPopper, MapPin, Ticket, Clock, Calendar, ArrowRight } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
+import useSEO from "../hooks/useSEO";
 
 const COLORS = {
   forest: "#1B6B3A", forestDark: "#145A2F",
@@ -96,6 +97,10 @@ const activityTypes = [
 ];
 
 export default function EventsPage() {
+  useSEO(
+    "Health Awareness Events & Camps | Swasthgram",
+    "See upcoming and past health camps, awareness drives and community events by Swasthgram. Join as a participant or volunteer."
+  );
   return (
     <div style={{ fontFamily: "'Libre Baskerville',Georgia,serif", background: cc.warmBg, color: cc.text }}>
       <style>{`

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import useSEO from "../hooks/useSEO";
 import sk1a from "../assets/saksham/saksham (1).jpeg";
 import sk1b from "../assets/saksham/saksham (1).jpg";
 import sk1c from "../assets/saksham/saksham (1).png";
@@ -77,7 +78,10 @@ const LOCKED_PROGRAM = "Saksham";
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function SakshamPage() {
-  useEffect(() => { document.title = "Saksham – Youth Empowerment & Skilling | Swasthgram"; }, []);
+  useSEO(
+    "Healthcare Skill Development Program | Saksham by Swasthgram",
+    "Join Saksham, a healthcare skill development program by Swasthgram. Gain hands-on training to serve your community. Enroll now and start your journey."
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const impactStats = [

@@ -6,6 +6,7 @@ import CarouselBanner from "../components/CarouselBanner";
 import HomeGallery from "../components/HomeGallery";
 import { Users, Tent, Microscope, Briefcase, GraduationCap, Baby, Bike, Leaf, HandHeart, Building2, BarChart3, Sprout, Globe, Star, HeartHandshake, ClipboardList, SmartphoneNfc, Mail, Phone, MapPin, Smartphone, Apple, Dna, Package } from "lucide-react";
 import { useState, useEffect, useRef, useCallback } from "react";
+import useSEO from "../hooks/useSEO";
 import appStoreImg  from "../assets/app_store.png";
 import playStoreImg from "../assets/play_store.png";
 import swasthgramLogo from "../assets/SwasthgramLogo.png";
@@ -99,6 +100,10 @@ function PlaceholderImage({ label, icon = <Microscope size={28} color="rgba(255,
 const cc = COLORS;
 
 export default function SwasthgramHome() {
+  useSEO(
+    "Community Healthcare NGO | Free Health Camps | Swasthgram",
+    "Swasthgram is a community healthcare NGO bringing free health camps to rural villages. Join us, donate today and help families get the care they need."
+  );
   const [openFaq, setOpenFaq] = useState(null);
   const partners = [
     { name: "Google for Nonprofits", img: partnerGoogle },

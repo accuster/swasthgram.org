@@ -9,6 +9,7 @@ import {
   CheckCircle, Award, Globe, HeartHandshake,
 } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
+import useSEO from "../hooks/useSEO";
 import imgSwasthmanthan from "../assets/programs/Swasthmanthan.webp";
 import imgSaksham       from "../assets/programs/saksham.webp";
 import imgShudhvayu     from "../assets/programs/Shudhvayu.webp";
@@ -78,6 +79,10 @@ function InfoRow({ icon, label, value }) {
 }
 
 export default function AboutNGOPage() {
+  useSEO(
+    "About Swasthgram | Non Profit Healthcare Organisation",
+    "Learn about Swasthgram, a non profit healthcare organisation working on preventive healthcare, health camps and skilling. Our mission, programs and impact."
+  );
   return (
     <div style={{ fontFamily: "'Libre Baskerville',Georgia,serif", background: cc.warmBg, color: cc.text }}>
       <style>{`
