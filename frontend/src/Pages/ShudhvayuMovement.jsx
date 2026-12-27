@@ -21,6 +21,7 @@ const C = {
 
 const RAZORPAY_LINK = "https://rzp.io/rzp/7ChwRZ3E";
 const MATCH_LINK = "https://rzp.io/rzp/wheels-matches";
+const DONATE_NOW_LINK = "https://pages.razorpay.com/shudhvayu-mission";
 
 const STATS = [
   { v: "₹500 crore", l: "to raise in one year for cleaner air in Delhi" },
@@ -143,11 +144,12 @@ export default function ShudhvayuMovement() {
           .sv-match { display: flex; flex-direction: column; }
           .sv-match > * { order: 10; }
           .sv-match > .sv-match-top { order: 1; }
-          .sv-match > .sv-match-ctas { order: 2; margin-top: 4px !important; flex-wrap: nowrap; gap: 10px; }
+          .sv-match > .sv-match-ctas { order: 2; margin-top: 4px !important; flex-wrap: wrap; gap: 10px; }
           .sv-match > .sv-match-note { order: 3; margin: 10px 0 24px !important; }
           .sv-match-head { gap: 12px !important; margin-bottom: 14px !important; }
           .sv-match-logo { height: 56px !important; }
           .sv-match-btn { flex: 1 1 0; justify-content: center; text-align: center; gap: 5px !important; padding: 12px 4px !important; font-size: 13.5px !important; line-height: 1.25; }
+          .sv-match-btn-primary { flex: 1 1 100%; }
         }
         @media (max-width: 560px) {
           .sv-stats, .sv-proven, .sv-features, .sv-certs, .sv-partners { grid-template-columns: 1fr; }
@@ -206,11 +208,18 @@ export default function ShudhvayuMovement() {
         </div>
       </div>
       <div className="sv-hero-ctas sv-match-ctas" style={{ marginTop: 24 }}>
-        <DonateCTA href={MATCH_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
-          <HandHeart size={18} /> Get my gift matched
+        <DonateCTA href={MATCH_LINK} className="sv-match-btn sv-match-btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.forest, color: "#fff", border: `2px solid ${C.forest}`, padding: "12px 26px", borderRadius: 12 }}>
+          <HandHeart size={18} />
+          <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.25 }}>
+            <span style={{ fontWeight: 700, fontSize: 15 }}>Donate</span>
+            <span style={{ fontSize: 11, color: "rgba(255,255,255,0.8)" }}>with Wheels support</span>
+          </span>
         </DonateCTA>
-        <DonateCTA href={RAZORPAY_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: C.white, color: C.forest, border: `2px solid ${C.forest}`, fontWeight: 700, fontSize: 15, padding: "14px 30px", borderRadius: 12 }}>
-          <HandHeart size={18} /> Donate without match
+        <DonateCTA href={RAZORPAY_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#FAEEDA", color: "#633806", border: `1px solid ${C.gold}`, fontWeight: 700, fontSize: 15, padding: "13px 30px", borderRadius: 12 }}>
+          <HandHeart size={18} /> Donate Filter
+        </DonateCTA>
+        <DonateCTA href={DONATE_NOW_LINK} className="sv-match-btn" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#EAF3DE", color: "#27500A", border: "1px solid #1B6B3A", fontWeight: 700, fontSize: 15, padding: "13px 30px", borderRadius: 12 }}>
+          <HandHeart size={18} /> Donate Now
         </DonateCTA>
       </div>
       <p className="sans sv-match-note" style={{ fontSize: 12.5, color: C.textMid, marginTop: 14 }}>
