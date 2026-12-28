@@ -40,6 +40,7 @@ export default function App() {
         <Route path="/social"                 element={<SocialPage />} />
         <Route path="/donate"                 element={<DonatePage />} />
         <Route path="/donate/shudhvayu"       element={<ShudhvayuMovement />} />
+        <Route path="/support/shudhvayu"      element={<ShudhvayuMovement />} />
         <Route path="/partner-with-us"        element={<PartnerPage />} />
         <Route path="/events"                 element={<EventsPage />} />
         <Route path="/events/gala26"          element={<GalaPage />} />
